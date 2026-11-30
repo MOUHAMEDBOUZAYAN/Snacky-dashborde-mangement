@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { Droplets, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { useAuth } from "@/components/providers/auth-provider";
@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CategorySaucesDialog } from "@/features/category-sauces/components/category-sauces-dialog";
 import { t, tReplace } from "@/lib/i18n";
 
 import { useCategoriesQuery, useMenuItemsQuery } from "../hooks";
@@ -35,6 +36,7 @@ export function CategoriesSection() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Category | null>(null);
   const [deleting, setDeleting] = useState<Category | null>(null);
+  const [saucesCategory, setSaucesCategory] = useState<Category | null>(null);
 
   const itemCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -118,33 +120,51 @@ export function CategoriesSection() {
                     </p>
                   </div>
 
-                  <DropdownMenu>
-                    <DropdownMenuTrigger
-                      render={
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label={t("actions", locale)}
+                  <div className="flex shrink-0 items-center gap-0.5">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={t("categorySauces", locale)}
+                      title={t("categorySauces", locale)}
+                      onClick={() => setSaucesCategory(category)}
+                    >
+                      <Droplets />
+                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger
+                        render={
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={t("actions", locale)}
+                          >
+                            <MoreHorizontal />
+                          </Button>
+                        }
+                      />
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => openEdit(category)}>
+                          <Pencil />
+                          {t("edit", locale)}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => setSaucesCategory(category)}
                         >
-                          <MoreHorizontal />
-                        </Button>
-                      }
-                    />
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => openEdit(category)}>
-                        <Pencil />
-                        {t("edit", locale)}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        variant="destructive"
-                        onClick={() => setDeleting(category)}
-                      >
-                        <Trash2 />
-                        {t("delete", locale)}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                          <Droplets />
+                          {t("categorySauces", locale)}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          variant="destructive"
+                          onClick={() => setDeleting(category)}
+                        >
+                          <Trash2 />
+                          {t("delete", locale)}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
                 </li>
               );
             })}
@@ -165,6 +185,16 @@ export function CategoriesSection() {
         category={deleting}
         itemCount={deleting ? (itemCounts.get(deleting.id) ?? 0) : 0}
       />
+      {saucesCategory ? (
+        <CategorySaucesDialog
+          categoryId={saucesCategory.id}
+          categoryName={saucesCategory.name}
+          open={Boolean(saucesCategory)}
+          onOpenChange={(open) => {
+            if (!open) setSaucesCategory(null);
+          }}
+        />
+      ) : null}
     </Card>
   );
 }
