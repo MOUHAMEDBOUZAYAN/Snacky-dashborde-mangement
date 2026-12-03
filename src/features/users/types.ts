@@ -1,5 +1,11 @@
-export const USER_ROLES = ["CUSTOMER", "ADMIN"] as const;
+export const USER_ROLES = ["CUSTOMER", "ADMIN", "CUISINIER"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
+
+export interface CreateCuisinierInput {
+  fullName: string;
+  email: string;
+  password: string;
+}
 
 export interface AdminUser {
   id: string;

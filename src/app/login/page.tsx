@@ -32,13 +32,15 @@ export default function LoginPage() {
   const router = useRouter();
   const { user, isLoading, locale, setLocale } = useAuth();
 
-  useEffect(() => {
-    if (!isLoading && user?.role === "ADMIN") {
-      router.replace("/dashboard");
-    }
-  }, [isLoading, user, router]);
+  const isAllowed = user?.role === "ADMIN" || user?.role === "CUISINIER";
 
-  if (isLoading || user?.role === "ADMIN") {
+  useEffect(() => {
+    if (!isLoading && isAllowed) {
+      router.replace(user.role === "CUISINIER" ? "/cuisine" : "/dashboard");
+    }
+  }, [isLoading, isAllowed, user, router]);
+
+  if (isLoading || isAllowed) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-brand-cream">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-orange border-t-transparent" />

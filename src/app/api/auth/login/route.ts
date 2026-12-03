@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { AxiosError } from "axios";
 
-import { assertAdmin, fetchMe, loginWithApi } from "@/lib/auth";
+import { assertDashboardRole, fetchMe, loginWithApi } from "@/lib/auth";
 import { clearAuthCookies, setAuthCookies } from "@/lib/auth-cookies";
 
 export async function POST(request: Request) {
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const user = await fetchMe(login.tokens.accessToken);
 
     try {
-      assertAdmin(user);
+      assertDashboardRole(user);
     } catch {
       const res = NextResponse.json(
         {

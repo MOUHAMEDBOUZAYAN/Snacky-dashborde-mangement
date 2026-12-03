@@ -12,6 +12,7 @@ import { overviewKeys } from "@/features/overview/hooks";
 import { t } from "@/lib/i18n";
 
 import * as ordersApi from "./api";
+import { printOrderTicket } from "./ticket-print";
 import type { OrderStatus } from "./types";
 
 export const ordersKeys = {
@@ -95,6 +96,9 @@ export function useUpdateOrderStatusMutation() {
       ]);
       qc.setQueryData(ordersKeys.detail(order.id), order);
       toast.success(t("orderStatusUpdated", locale));
+      if (order.printTicketNow === true) {
+        void printOrderTicket(order).catch(() => {});
+      }
     },
     onError: (error) => {
       toast.error(

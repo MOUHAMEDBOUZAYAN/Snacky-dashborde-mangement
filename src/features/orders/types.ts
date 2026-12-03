@@ -65,6 +65,7 @@ export interface Order {
   customer?: OrderCustomer | null;
   hasRated?: boolean;
   rating?: OrderRating | null;
+  printTicketNow?: boolean;
 }
 
 export interface OrderRating {

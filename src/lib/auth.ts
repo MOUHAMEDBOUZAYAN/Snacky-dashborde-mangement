@@ -76,8 +76,18 @@ export async function refreshWithApi(
   return tokens;
 }
 
+export function isAllowedDashboardRole(role?: string | null): boolean {
+  return role === "ADMIN" || role === "CUISINIER";
+}
+
 export function assertAdmin(user: AuthUser): void {
   if (user.role !== "ADMIN") {
     throw new Error("Access restricted to admins");
+  }
+}
+
+export function assertDashboardRole(user: AuthUser): void {
+  if (!isAllowedDashboardRole(user.role)) {
+    throw new Error("Access restricted to authorized staff");
   }
 }

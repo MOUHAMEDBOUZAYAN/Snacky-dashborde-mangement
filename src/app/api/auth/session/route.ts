@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { AxiosError } from "axios";
 
-import { assertAdmin, fetchMe, refreshWithApi } from "@/lib/auth";
+import { assertDashboardRole, fetchMe, refreshWithApi } from "@/lib/auth";
 import {
   clearAuthCookies,
   getAccessTokenFromCookies,
@@ -15,7 +15,7 @@ async function restoreViaRefresh(
 ): Promise<{ user: AuthUser; tokens: AuthTokens }> {
   const tokens = await refreshWithApi(refreshToken);
   const user = await fetchMe(tokens.accessToken);
-  assertAdmin(user);
+  assertDashboardRole(user);
   return { user, tokens };
 }
 
@@ -31,7 +31,7 @@ export async function GET() {
   if (accessToken) {
     try {
       const user = await fetchMe(accessToken);
-      assertAdmin(user);
+      assertDashboardRole(user);
       return NextResponse.json({ user, accessToken });
     } catch (error) {
       const isForbidden =

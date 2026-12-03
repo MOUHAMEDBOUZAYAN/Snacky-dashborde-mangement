@@ -70,6 +70,7 @@ export const orderSchema = z.object({
   customer: orderCustomerSchema.nullable().optional(),
   hasRated: z.boolean().optional(),
   rating: orderRatingSchema.nullable().optional(),
+  printTicketNow: z.boolean().optional(),
 });
 
 export const paginatedOrdersSchema = z.object({

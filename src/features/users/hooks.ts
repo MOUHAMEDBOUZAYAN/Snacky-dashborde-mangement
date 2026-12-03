@@ -11,6 +11,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { t, type Locale } from "@/lib/i18n";
 
 import * as usersApi from "./api";
+import type { CreateCuisinierInput } from "./types";
 
 export const usersKeys = {
   all: ["users"] as const,
@@ -76,6 +77,27 @@ export function useUnblockUserMutation() {
     },
     onError: (error) => {
       toast.error(blockErrorMessage(error, locale));
+    },
+  });
+}
+
+export function useCreateCuisinierMutation() {
+  const qc = useQueryClient();
+  const { locale } = useAuth();
+
+  return useMutation({
+    mutationFn: (input: CreateCuisinierInput) =>
+      usersApi.createCuisinier(input),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: usersKeys.all });
+      toast.success(t("cuisinierCreated", locale));
+    },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error && error.message
+          ? error.message
+          : t("cuisinierCreateError", locale),
+      );
     },
   });
 }

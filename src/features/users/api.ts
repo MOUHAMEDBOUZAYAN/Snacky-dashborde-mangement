@@ -1,6 +1,11 @@
 import { api } from "@/lib/api";
 
-import type { AdminUser, PaginatedUsers, UserRole } from "./types";
+import type {
+  AdminUser,
+  CreateCuisinierInput,
+  PaginatedUsers,
+  UserRole,
+} from "./types";
 
 export async function fetchUsers(params: {
   search?: string;
@@ -26,5 +31,12 @@ export async function blockUser(id: string): Promise<AdminUser> {
 
 export async function unblockUser(id: string): Promise<AdminUser> {
   const { data } = await api.patch<AdminUser>(`/users/${id}/unblock`);
+  return data;
+}
+
+export async function createCuisinier(
+  input: CreateCuisinierInput,
+): Promise<AdminUser> {
+  const { data } = await api.post<AdminUser>("/users/cuisiniers", input);
   return data;
 }

@@ -107,9 +107,19 @@ export function UsersTable({
                     />
                   ) : null}
                   <div className="min-w-0">
-                    <p className="font-medium text-brand-charcoal">
-                      {user.fullName}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <p className="font-medium text-brand-charcoal">
+                        {user.fullName}
+                      </p>
+                      {user.role === "CUISINIER" ? (
+                        <Badge
+                          variant="secondary"
+                          className="bg-brand-orange-100 text-brand-orange-800"
+                        >
+                          {t("cuisinierRole", locale)}
+                        </Badge>
+                      ) : null}
+                    </div>
                     <p className="truncate text-xs text-muted-foreground md:hidden">
                       {user.email}
                     </p>

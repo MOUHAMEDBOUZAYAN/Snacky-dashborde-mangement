@@ -92,7 +92,11 @@ export function LoginForm() {
       }
 
       setSession(data.user, data.accessToken);
-      router.replace(safeNextPath(searchParams.get("next")));
+      const next =
+        data.user.role === "CUISINIER"
+          ? "/cuisine"
+          : safeNextPath(searchParams.get("next"));
+      router.replace(next);
       router.refresh();
     } catch {
       setFormError(t("invalidCredentials", locale));

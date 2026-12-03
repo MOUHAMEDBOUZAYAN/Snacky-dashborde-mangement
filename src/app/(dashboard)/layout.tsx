@@ -26,9 +26,13 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (!isLoading && !isAuthedAdmin) {
-      router.replace("/login");
+      if (user?.role === "CUISINIER") {
+        router.replace("/cuisine");
+      } else {
+        router.replace("/login");
+      }
     }
-  }, [isLoading, isAuthedAdmin, router]);
+  }, [isLoading, isAuthedAdmin, user, router]);
 
   // Keep showing the spinner while loading OR while redirecting — no blank flash.
   if (isLoading || !isAuthedAdmin) {

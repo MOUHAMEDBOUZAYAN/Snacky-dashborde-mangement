@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
 
 import { useAuth } from "@/components/providers/auth-provider";
@@ -27,6 +28,7 @@ import {
 } from "../hooks";
 import type { AdminUser, UsersSort } from "../types";
 import { BlockUserDialog } from "./block-user-dialog";
+import { CreateCuisinierDialog } from "./create-cuisinier-dialog";
 import { UsersTable, UsersTableSkeleton } from "./users-table";
 
 const PAGE_SIZE = 20;
@@ -50,6 +52,7 @@ export function UsersPageView() {
   const page = pageBySearch[deferredSearch] ?? 1;
   const [sort, setSort] = useState<UsersSort>("cancelRate");
   const [blockingUser, setBlockingUser] = useState<AdminUser | null>(null);
+  const [cuisinierOpen, setCuisinierOpen] = useState(false);
 
   const listQuery = useUsersListQuery({
     search: deferredSearch,
@@ -90,13 +93,24 @@ export function UsersPageView() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-brand-charcoal">
-          {t("usersTitle", locale)}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {t("usersSubtitle", locale)}
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-charcoal">
+            {t("usersTitle", locale)}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t("usersSubtitle", locale)}
+          </p>
+        </div>
+        <Button
+          type="button"
+          size="sm"
+          className="self-start bg-brand-orange hover:bg-brand-orange-600 sm:self-auto"
+          onClick={() => setCuisinierOpen(true)}
+        >
+          <Plus data-icon="inline-start" />
+          {t("cuisinierAdd", locale)}
+        </Button>
       </div>
 
       <Card className="border-brand-orange-100/80">
@@ -195,6 +209,10 @@ export function UsersPageView() {
           if (!open) setBlockingUser(null);
         }}
         user={blockingUser}
+      />
+      <CreateCuisinierDialog
+        open={cuisinierOpen}
+        onOpenChange={setCuisinierOpen}
       />
     </div>
   );
