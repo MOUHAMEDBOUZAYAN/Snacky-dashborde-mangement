@@ -127,22 +127,19 @@ function KitchenOrderCard({
         </div>
 
         {/* Items */}
-        <ul className="space-y-2.5">
+        <ul className="divide-y divide-border/80 rounded-xl bg-brand-cream/60 px-3.5 py-1">
           {order.items.map((item) => {
             const extras = item.extras.map((e) => e.name).filter(Boolean);
             return (
-              <li
-                key={item.id}
-                className="rounded-xl bg-brand-cream/60 px-3 py-2.5"
-              >
-                <p className="text-base font-semibold text-brand-charcoal">
+              <li key={item.id} className="py-2.5">
+                <p className="text-base font-bold text-brand-charcoal">
                   <span className="text-brand-orange tabular-nums">
                     {item.quantity}×
                   </span>{" "}
                   {item.menuItemName}
                 </p>
                 {item.size || item.sauce || extras.length > 0 ? (
-                  <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 ps-4 text-xs text-muted-foreground">
                     {item.size ? (
                       <span className="rounded-md bg-white px-2 py-0.5 font-medium text-brand-charcoal ring-1 ring-border">
                         {item.size}
